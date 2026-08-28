@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Element Hider</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 256px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .logo {
+      width: 28px; height: 28px; background: #FF4D6D;
+      border-radius: 6px; display: flex; align-items: center;
+      justify-content: center; font-size: 15px; flex-shrink: 0;
+    }
+    .title { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: #fff; }
+    .subtitle { font-size: 11px; color: #555; margin-top: 1px; font-family: monospace; }
+
+    .divider { height: 1px; background: #1e1e1e; margin: 12px 0; }
+
+    /* Section label */
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    /* Rules list */
+    .rules { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+
+    .rule-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: #161616;
+      transition: background 0.1s;
+    }
+    .rule-row:hover { background: #1c1c1c; }
+
+    .rule-row.inactive { opacity: 0.4; }
+
+    .rule-info { display: flex; flex-direction: column; gap: 1px; }
+    .rule-name { font-size: 12px; font-weight: 500; color: #ddd; }
+    .rule-site { font-size: 10px; color: #444; font-family: monospace; }
+
+    /* Toggle switch */
+    .toggle { position: relative; width: 32px; height: 18px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0;
+      background: #2a2a2a;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 12px; height: 12px;
+      left: 3px; top: 3px;
+      background: #555;
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .toggle input:checked + .slider { background: rgba(255,77,109,0.25); }
+    .toggle input:checked + .slider::before {
+      transform: translateX(14px);
+      background: #FF4D6D;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%; padding: 9px 14px; border: none; border-radius: 8px;
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      transition: all 0.15s ease; font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.35; cursor: default; }
+
+    .btn-primary { background: #FF4D6D; color: #fff; }
+    .btn-primary:not(:disabled):hover { background: #ff3356; }
+    .btn-primary.active { background: #1e1e1e; color: #FF4D6D; border: 1.5px solid #FF4D6D; }
+
+    .btn-secondary { background: #161616; color: #888; border: 1px solid #222; }
+    .btn-secondary:not(:disabled):hover { background: #1e1e1e; color: #bbb; }
+
+    .count-badge {
+      margin-left: auto; background: #222; color: #555;
+      font-size: 11px; padding: 2px 7px; border-radius: 20px;
+    }
+    .count-badge.has-items { background: rgba(255,77,109,0.12); color: #FF4D6D; }
+
+    .status { font-size: 11px; color: #444; margin-top: 10px; text-align: center; min-height: 14px; }
+    .status.error { color: #FF4D6D; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🙈</div>
+    <div>
+      <div class="title">Element Hider</div>
+      <div class="subtitle" id="hostname">loading...</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Built-in rules -->
+  <div class="section-label">Quick Rules</div>
+  <div class="rules" id="rulesList"></div>
+
+  <div class="divider"></div>
+
+  <!-- Manual pick -->
+  <div class="section-label">Manual</div>
+  <button class="btn btn-primary" id="pickBtn" style="margin-bottom:8px">
+    <span>🎯</span>
+    <span id="pickLabel">Pick element to hide</span>
+  </button>
+  <button class="btn btn-secondary" id="clearBtn" disabled>
+    <span>🗑️</span>
+    Clear saved elements
+    <span class="count-badge" id="countBadge">0</span>
+  </button>
+
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
